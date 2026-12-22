@@ -181,6 +181,9 @@ Missing Baseline
     rows.first.click()
     expect(page.get_by_test_id("baseline-badge")).to_have_text("Missing baseline")
     page.click('[data-testid="accept-comparison"]')
+    expect(page.get_by_test_id("file-browser")).to_contain_text("checkout.png")
+    assert not (run_dir / "baselines" / "checkout.png").exists()
+    page.get_by_test_id("fb-use-recorded-path").click()
     expect(page.get_by_test_id("action-message")).to_contain_text("Accepted")
     assert (run_dir / "baselines" / "checkout.png").is_file()
     assert _gate(workspace, run_id) == 0
